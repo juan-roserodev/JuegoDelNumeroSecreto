@@ -1,36 +1,127 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>JS Game</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Número secreto: abre la caja fuerte</title>
+  <meta name="description" content="Hay un número del 1 al 100 y siete intentos para encontrarlo. Gira la perilla, sigue las pistas y abre la caja fuerte.">
+  <meta name="theme-color" content="#e4e9f0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Número secreto: abre la caja fuerte">
+  <meta property="og:description" content="Un número del 1 al 100 y siete intentos para encontrarlo.">
+  <meta property="og:url" content="https://juan-roserodev.github.io/juegodelnumerosecreto/">
+  <meta property="og:image" content="https://juan-roserodev.github.io/juegodelnumerosecreto/docs/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preload" href="FUENTES/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="CSS/estilos.css">
+  <script src="JS/juego.js" defer></script>
+  <script src="JS/perilla.js" defer></script>
+  <script src="JS/premios.js" defer></script>
+  <script src="JS/app.js" defer></script>
 </head>
-
 <body>
+  <header class="barra">
+    <a class="barra__nombre" href="./">Número secreto</a>
+    <a class="barra__enlace" href="https://github.com/juan-roserodev/juegodelnumerosecreto">Ver el código</a>
+  </header>
 
-    <div class="container">
-        <div class="container__contenido">
-            <div class="container__informaciones">
-                <div class="container__texto">
-                    <h1></h1>
-                    <p class="texto__parrafo"></p>
-                </div>
-                <input type="number" id="valorUsuario" min="1" max="10" class="container__input">
-                <div class="chute container__botones">
-                    <button onclick="verificarIntento();" class="container__boton">Intentar</button>
-                    <button onclick="reiniciarJuego();" class="container__boton" id="reiniciar" disabled>Nuevo juego</button>
-                </div>
+  <main>
+    <div class="juego">
+      <div class="titulo">
+        <h1>Abre la caja fuerte</h1>
+        <p id="mensaje" role="status"></p>
+      </div>
+
+      <form class="caja" id="caja" novalidate>
+        <div class="caja__marco">
+          <!-- Lo que hay adentro solo se dibuja cuando la caja se abre -->
+          <div class="hueco" aria-hidden="true">
+            <svg id="premio" viewBox="0 0 200 150"></svg>
+            <p id="premio-nombre"></p>
+          </div>
+
+          <div class="puerta" id="puerta">
+            <div class="puerta__arriba">
+              <label class="ventana">Vas a probar
+                <input id="numero" type="number" inputmode="numeric" min="1" max="100" value="50" autocomplete="off">
+              </label>
+              <p class="pista" id="pista" aria-hidden="true"></p>
+              <span class="semaforo" id="semaforo" aria-hidden="true"><i></i><i></i><i></i></span>
             </div>
-            <img src="./img/ia.png" alt="Una persona mirando a la izquierda" class="container__imagen-persona" />
-        </div>
-    </div>
-    <script src="app.js" defer></script>
-</body>
 
+            <!-- La perilla es para el dedo o el ratón. Con teclado se usa el número de arriba o los botones. -->
+            <div class="perilla" id="perilla" aria-hidden="true">
+              <svg class="perilla__cara" viewBox="-160 -160 320 320">
+                <circle class="perilla__disco" r="156"/>
+                <circle class="perilla__rayas" r="144" pathLength="100" stroke-dasharray="0.2 0.8" stroke-dashoffset="0.1" transform="rotate(-90)"/>
+                <circle class="perilla__rayas perilla__rayas--diez" r="140" pathLength="100" stroke-dasharray="0.4 9.6" stroke-dashoffset="0.2" transform="rotate(-90)"/>
+                <g class="perilla__numeros"><text transform="rotate(36) translate(0 -112)">10</text><text transform="rotate(72) translate(0 -112)">20</text><text transform="rotate(108) translate(0 -112)">30</text><text transform="rotate(144) translate(0 -112)">40</text><text transform="rotate(180) translate(0 -112)">50</text><text transform="rotate(216) translate(0 -112)">60</text><text transform="rotate(252) translate(0 -112)">70</text><text transform="rotate(288) translate(0 -112)">80</text><text transform="rotate(324) translate(0 -112)">90</text><text transform="rotate(360) translate(0 -112)">100</text></g>
+                <circle class="perilla__descartados" r="91"/>
+                <circle class="perilla__posibles" id="posibles" r="91" pathLength="100" transform="rotate(-88.2)"/>
+                <circle class="perilla__agarre" r="73" pathLength="60" stroke-dasharray="0.6 0.4"/>
+                <circle class="perilla__tapa" r="67"/>
+                <rect class="perilla__manija" x="-18" y="-64" width="36" height="128" rx="18"/>
+                <path class="perilla__guia" d="M0-52v24"/>
+              </svg>
+              <span class="perilla__flecha"></span>
+            </div>
+            <button type="button" class="paso paso--menos" data-paso="-1" aria-label="Uno menos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="paso paso--mas" data-paso="1" aria-label="Uno más"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+        </div>
+        <button class="caja__boton" id="boton">Probar con el 50</button>
+      </form>
+
+      <section class="cuenta" aria-labelledby="quedan">
+        <h2 id="quedan">Te quedan 7 intentos</h2>
+        <ol class="intentos" id="intentos"></ol>
+        <p class="marca" id="marca" hidden></p>
+      </section>
+    </div>
+
+    <section class="porque" aria-labelledby="titulo-porque">
+      <div>
+        <h2 id="titulo-porque">Con siete intentos alcanza siempre</h2>
+        <p>Prueba en la mitad de lo que queda y cada pista te quita la mitad de los números. En el séptimo intento ya solo puede ser uno.</p>
+      </div>
+      <ol class="minis" aria-label="Números que quedan antes de cada intento">
+        <li>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="mini__disco" r="49"/><circle class="mini__rayas" r="43" pathLength="50" stroke-dasharray="0.3 0.7"/><circle class="mini__descartados" r="31"/><circle class="mini__posibles" r="31" pathLength="100" stroke-dasharray="100 100"/><circle class="mini__tapa" r="17"/></svg>
+          <span><b>100</b> números</span>
+        </li>
+        <li>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="mini__disco" r="49"/><circle class="mini__rayas" r="43" pathLength="50" stroke-dasharray="0.3 0.7"/><circle class="mini__descartados" r="31"/><circle class="mini__posibles" r="31" pathLength="100" stroke-dasharray="50 100"/><circle class="mini__tapa" r="17"/></svg>
+          <span><b>50</b> números</span>
+        </li>
+        <li>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="mini__disco" r="49"/><circle class="mini__rayas" r="43" pathLength="50" stroke-dasharray="0.3 0.7"/><circle class="mini__descartados" r="31"/><circle class="mini__posibles" r="31" pathLength="100" stroke-dasharray="25 100"/><circle class="mini__tapa" r="17"/></svg>
+          <span><b>25</b> números</span>
+        </li>
+        <li>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="mini__disco" r="49"/><circle class="mini__rayas" r="43" pathLength="50" stroke-dasharray="0.3 0.7"/><circle class="mini__descartados" r="31"/><circle class="mini__posibles" r="31" pathLength="100" stroke-dasharray="12 100"/><circle class="mini__tapa" r="17"/></svg>
+          <span><b>12</b> números</span>
+        </li>
+        <li>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="mini__disco" r="49"/><circle class="mini__rayas" r="43" pathLength="50" stroke-dasharray="0.3 0.7"/><circle class="mini__descartados" r="31"/><circle class="mini__posibles" r="31" pathLength="100" stroke-dasharray="6 100"/><circle class="mini__tapa" r="17"/></svg>
+          <span><b>6</b> números</span>
+        </li>
+        <li>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="mini__disco" r="49"/><circle class="mini__rayas" r="43" pathLength="50" stroke-dasharray="0.3 0.7"/><circle class="mini__descartados" r="31"/><circle class="mini__posibles" r="31" pathLength="100" stroke-dasharray="3 100"/><circle class="mini__tapa" r="17"/></svg>
+          <span><b>3</b> números</span>
+        </li>
+        <li>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="mini__disco" r="49"/><circle class="mini__rayas" r="43" pathLength="50" stroke-dasharray="0.3 0.7"/><circle class="mini__descartados" r="31"/><circle class="mini__posibles" r="31" pathLength="100" stroke-dasharray="1 100"/><circle class="mini__tapa" r="17"/></svg>
+          <span><b>1</b> número</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Nació en el curso de lógica de programación de Oracle Next Education y Alura.</p>
+    <p>Hecho por <a href="https://juan-roserodev.github.io/">Juan David Rosero</a>.</p>
+  </footer>
+</body>
 </html>
