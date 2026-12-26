@@ -2,9 +2,9 @@
 
 Hay un número del 1 al 100 y siete intentos para encontrarlo. Se gira la perilla, se siguen las pistas y, si le atinas, la puerta se abre.
 
-**[Jugar](https://juan-roserodev.github.io/juegodelnumerosecreto/)**
+**[Jugar](https://juan-roserodev.github.io/JuegoDelNumeroSecreto/)**
 
-[![Pruebas](https://github.com/juan-roserodev/juegodelnumerosecreto/actions/workflows/pruebas.yml/badge.svg)](https://github.com/juan-roserodev/juegodelnumerosecreto/actions/workflows/pruebas.yml)
+[![Pruebas](https://github.com/juan-roserodev/JuegoDelNumeroSecreto/actions/workflows/pruebas.yml/badge.svg)](https://github.com/juan-roserodev/JuegoDelNumeroSecreto/actions/workflows/pruebas.yml)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green?style=flat)](LICENSE)
 
 ![Una caja fuerte con su perilla. Va por el 80, el semáforo está en amarillo y dice que el número es más alto, pero está cerca](docs/captura.png)
