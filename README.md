@@ -56,6 +56,6 @@ node --test
 ## Autor
 
 **Juan David Rosero Reyes**, desarrollador web full stack en Cali.
-[Portafolio](https://juan-roserodev.github.io/) | [LinkedIn](https://www.linkedin.com/in/juan-roserodev) | [juan.rosero21@hotmail.com](mailto:juan.rosero21@hotmail.com)
+[Portafolio](https://juan-roserodev.github.io/) | [LinkedIn](https://www.linkedin.com/in/juan-roserodev) | [juan.rosero.dev@gmail.com](mailto:juan.rosero.dev@gmail.com)
 
 Código con [licencia MIT](LICENSE). La fuente Archivo tiene licencia SIL Open Font; está en `FUENTES/`.
